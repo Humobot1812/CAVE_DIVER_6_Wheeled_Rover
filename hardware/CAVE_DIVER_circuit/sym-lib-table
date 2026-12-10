@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "cave_diver")(type "KiCad")(uri "${KIPRJMOD}/cave_diver.kicad_sym")(options "")(descr "Modules and supply rails of the CAVE DIVER rover"))
+)

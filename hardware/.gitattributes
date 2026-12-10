@@ -1,0 +1,9 @@
+# The hardware design files are stored exactly as they were exported:
+# no line-ending conversion, whatever the Git settings of the machine.
+*       -text
+*.f3d   binary
+*.stl   binary
+*.mp4   binary
+*.pdf   binary
+*.png   binary
+*.jpg   binary

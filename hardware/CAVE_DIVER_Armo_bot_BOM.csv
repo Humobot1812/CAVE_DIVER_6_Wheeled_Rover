@@ -1,0 +1,148 @@
+﻿Group,Item,Qty,Specification,Where it goes / file,Notes
+Drive,"Johnson geared DC motor, Grade A, encoder-ready rear shaft",6,"12 V, 100 rpm, 37 mm gearbox, 6 mm D shaft with M3 end thread, 6 x M3 on 31 mm circle","one per wheel, bolted to the fork leg plate",Grade A: about 4.3 kg-cm per motor on a 20 degree slope at 15.1 kg
+Drive,Hall encoder for 28 mm motor (Orange OE-28 type),2,"two channels, 5 V",on the two front-wheel motors,odometry; the front motors are the ones nothing comes near when the wheels turn
+Drive,Robot wheel 100 x 40 mm,6,"rubber tyre, 6 mm bore hub with grub screw",on each motor shaft,add an M3 x 8 screw and washer in the shaft end
+Steering,"MG996R servo, 180 degree version, metal gears",6,"run from 6 V; about 11 kg-cm stall, 2.5 A stall","one per wheel, shaft down through the steering head plate",not the 360 degree (continuous) version
+Steering,"Aluminium servo horn, 25T, round disc",7,"20 mm disc, four M3 tapped holes on a 14 mm circle","on each steering servo and on the pan servo, bolted to the printed hub",the plastic horn stays on the tilt servo only
+Steering,Ball bearing 6808-2RS,7,"40 x 52 x 7 mm, sealed",one per wheel in the printed bearing housing; one under the hull roof for the pan turntable,"carries the wheel load, and under the head its weight and its rocking, so the servo only turns"
+Steering,PCA9685 16-channel servo driver board,1,"I2C, 62.5 x 25.4 mm, holes 55.9 x 19.05 mm",deck tray,"makes the PWM signals only: channels 0-5 = FL, ML, RL, FR, MR, RR; its own supply terminal stays empty"
+Steering,"Servo extension lead 1000 mm (or 900 mm), 22 AWG",6,"3-wire, JR/Futaba plug","steering power board J1-J6 to the six steering servos, through the looms",cut lengths 930 to 1080 mm including the 300 mm lead of the servo; tie the spare up in the hull
+Steering,"Servo extension lead 300 mm, 22 AWG",2,"3-wire, JR/Futaba plug",payload board J6 / J7 to the pan and tilt servos,cut lengths 600 and 550 mm including the lead of the servo
+Steering,"Prototyping board 40 x 60 mm, double sided",1,steering power board,"deck tray, in front of the cable slot, on four M2 x 10 standoffs","holes nominally 56 x 36 mm; carries six 3-pin servo headers, a 7-pin signal header, a 2-way screw terminal and the capacitor"
+Steering,Bare copper wire 1.5 mm2 (16 AWG solid),0.2 m,tinned if available,the two bus wires of the steering power board,"one along the six +6 V pins, one along the six ground pins, both into the screw terminal: the servo current never passes the PCA9685"
+Steering,"Jumper wires female-female, 100 mm",7,"26 AWG, Dupont ends",PCA9685 PWM pins 0-5 and one GND pin to J7 of the steering power board,wire W66
+Steering,Electrolytic capacitor 1000 uF 10 V,1,"10 V or 16 V, low ESR if available",across the two bus wires of the steering power board,
+Suspension,KFL08 flange bearing,8,"8 mm bore, 2 bolts at 37 mm","two per rocker, inside the plate pair",
+Suspension,SHF8 flange shaft support,16,"8 mm bore, 2 bolts at 32 mm",inside and outside the hull side wall at every pivot shaft and stop rod,
+Suspension,Ground steel shaft 8 mm x 153 mm,8,h6 linear shaft cut to length,4 rocker pivots + 4 travel-stop rods,
+Suspension,Shaft collar 8 mm,8,set-screw collar 16 dia x 8,outer end of every shaft,
+Sensors,SLAMTEC RPLIDAR A1M8 with USB adapter board,1,"360 deg, 12 m, 5 V over USB","deck lid, on 4 x M3 x 18 standoffs",
+Sensors,"Arducam IMX219 8 MP camera, M12 lens, 36 x 36 mm board",1,"CSI, with 610 mm 15-pin ribbon",gimbal head,holes on a 28 mm square; the 500 mm ribbon is too short for the loop at the pan-tilt head
+Sensors,MLX90640 thermal camera breakout (Waveshare 28 x 16 mm),1,"32 x 24 px, I2C, 3.3 V",gimbal head,nominal hole pattern
+Sensors,1 W star LED with 20 mm lens,1,about 300 mA,gimbal head,back it with a 20 mm aluminium disc
+Sensors,MPU-6050 (GY-521),1,I2C IMU,centre of the hull tray,
+Sensors,MQ-4 methane sensor module,1,"5 V, analogue out",front of the hull tray,nominal hole pattern
+Sensors,MQ-7 carbon monoxide sensor module,1,"5 V, analogue out",front of the hull tray,nominal hole pattern
+Sensors,MH-Z19B CO2 sensor,1,"NDIR, UART, 5 V",front of the hull tray (foam tape),
+Sensors,DHT22 / AM2302 module,1,temperature and humidity,front of the hull tray,nominal hole pattern
+Sensors,Oxygen sensor module (Grove ME2-O2 type),1,"analogue out, run at 3.3 V",front of the hull tray,nominal hole pattern
+Computing,Raspberry Pi 4 Model B (4 or 8 GB) with microSD and heatsinks,1,ROS 2 computer,deck tray,
+Computing,ESP32 DevKit V1 (30 pin),1,"gimbal, lamp and gas sensors",on the payload board,
+Computing,Arduino Nano,1,motor PWM and wheel encoders,on the drive board,
+Computing,"Prototyping board 70 x 90 mm, double sided",1,payload board,deck tray,holes nominally 66 x 86 mm
+Computing,"Prototyping board 50 x 70 mm, double sided",1,drive board,deck tray,holes nominally 66 x 46 mm
+Computing,"Female header strips 2.54 mm, 15 way",4,sockets for the ESP32 and Nano,payload and drive boards,
+Computing,"PCB screw terminals 5.08 mm, 2 way",3,,"payload board (5 V, 6 V) and steering power board (6 V)",
+Computing,"Male pin header strip 2.54 mm, 1 x 40",2,cut to length,"plug headers of the payload board (J1-J10), the drive board (J3, J4) and the steering power board (J1-J7)",61 pins in all
+Computing,"Male pin header 2.54 mm, 2 x 4",2,,"drive board J1, J2 (ribbons of the two BTS7960)",
+Computing,"I2C hub, 4 ports (Grove hub type)",1,20 x 20 mm,"deck tray, on foam tape","one bus for the Pi, the PCA9685, the MPU-6050 and the MLX90640"
+Computing,"Logic-level N-MOSFET IRLZ44N, with 100 ohm and 10 k resistors",1,lamp switch,payload board,
+Computing,"Resistors 10 k (4), 20 k (2), 47 k (1), 6.8 ohm 2 W (1); diode 1N4007 (1)",1,"dividers, pull-up, lamp, relay coil",payload board and relay,"the 47 k goes into the battery sense wire W40 at the lever connector; the 1N4007 goes across the relay coil, band toward blade 86"
+Gimbal,"MG996R servo (one plastic round horn is used, on the tilt servo)",2,run from 6 V,"pan: under the pan servo plate below the hull roof, shaft up into the turntable hub; tilt: in the pan bracket",the pan servo only turns the head: the 6808 bearing carries it
+Remote control,FlySky FS-iA6B receiver,1,"2.4 GHz AFHDS 2A, 6 channels, i-BUS output; 47 x 26.2 x 15 mm; 4.0 to 6.5 V","deck tray, right side in front of the Raspberry Pi, on foam tape",only its i-BUS SERVO port is used; if yours is another model its footprint and plug differ
+Remote control,FlySky FS-i6 (or FS-i6X) transmitter,1,the hand-held set the receiver is sold with,with the operator,set the failsafe: sticks to centre when the link drops
+Remote control,"3-wire lead with a 3-pin plug, 120 mm",1,"26 AWG, servo-type plug at one end","receiver i-BUS port to Raspberry Pi pins 4, 9, 10 (wire W67)","at the Pi: red into place 4 of the I2C housing, black and signal into a 1 x 2 housing"
+Power,"LiPo battery 3S 11.1 V 10 000 mAh, 25C, XT60",1,about 180 x 72 x 28 mm,"rear of the hull floor, two straps",slides out through the rear hatch
+Power,LiPo low-voltage alarm (1S-8S),1,set to 3.5 V per cell,on the battery balance lead,
+Power,ATC blade fuse holder with 30 A fuse,1,12 AWG leads,"hull tray, first thing after the battery plug",
+Power,"Automotive relay 12 V 40 A (SPST, four 6.3 mm blades)",1,,hull tray,"switched by the rocker switch; the model has the wires pushed straight on with spade terminals, a socket with leads works as well"
+Power,"Barrier terminal strip 4 way, 45 A class, with link bars",2,TB-4504 size,"hull tray: one +12 V bus, one ground bus",nominal slot spacing 66 mm
+Power,BTS7960 (IBT-2) motor driver,2,43 A H-bridge,"hull tray, one per side",holes nominally 40 x 40 mm
+Power,XL4015 step-down converter 5 A,2,"one set to 5.1 V (Pi), one to 6.0 V (the two gimbal servos)",hull tray,nominal hole pattern
+Power,LM2596 step-down converter,1,"5.0 V for sensors, fan and lamp",hull tray,nominal hole pattern
+Power,"Step-down converter 300 W 20 A (adjustable, with heatsinks)",1,set to 6.0 V; about 60 x 52 x 22 mm,"hull tray, between the motor drivers",feeds the six steering servos; nominal hole pattern 54 x 46 mm
+Power,ATC blade fuse holder with 15 A fuse,1,14 AWG leads,"hull tray, between the +12 V bus and the 20 A converter",
+Power,KCD1 rocker switch,1,21 x 15 mm cut-out,deck rear wall,carries only the relay coil
+Power,In-line mini blade fuse holder with 7.5 A fuse,1,18 AWG leads,"hull tray, between the +12 V bus and the lever connector",feeds the three small converters
+Power,Lever connector for 5 conductors (WAGO 221-415),1,0.14 to 4 mm2,"hull tray, on foam tape",fused 12 V in; out to the three small converters and to the battery sense wire
+Power,In-line fuse holder with 1 A fuse,1,5 x 20 mm glass fuse or mini blade,"in the thin wire W22 from relay blade 30 to the power switch, next to the relay",not in the model
+Power,"Fan 40 x 40 x 10 mm, 5 V",1,holes on 32 mm square,"deck rear wall, blowing out",
+Power,XT60 pigtail that mates with the battery plug,1,"12 AWG leads, about 150 mm",battery to the main fuse and to the ground bus,"batteries normally carry the female XT60, so this is the male one: check yours"
+Power,USB-C plug to 2-way screw terminal adapter,1,"5 V, 3 A or more",Raspberry Pi power input,fed from the 5.1 V converter by W26 / W27
+Power,"USB cable A to mini-B, 0.5 m",1,,Raspberry Pi to the Arduino Nano,360 mm needed
+Power,"USB cable A to micro-B, 0.3 m",2,"data cable, not charge-only",Raspberry Pi to the ESP32 and to the LiDAR adapter,230 and 280 mm needed
+Wiring,Silicone wire 12 AWG,"0.5 m red, 0.5 m black","cut total 0.33 m red, 0.37 m black","battery, main fuse, relay, bus strips",lengths of every wire: CAVE_DIVER_wire_list.csv
+Wiring,Silicone wire 14 AWG,"1.2 m red, 1.2 m black","cut total 1.03 m red, 0.99 m black","motor drivers, servo fuse, 20 A converter input",
+Wiring,Silicone wire 16 AWG,"0.5 m red, 0.5 m black","cut total 0.38 m red, 0.37 m black",20 A converter to the steering power board,
+Wiring,Silicone wire 18 AWG,"2.5 m red, 2.2 m black","cut total 2.24 m red, 1.95 m black","the three small converters, Pi, payload board supplies",
+Wiring,Hook-up wire 22 AWG,"1.2 m red, 0.6 m blue, 0.4 m black",cut total 1.04 / 0.51 / 0.32 m,"relay coil, power switch, battery sense",
+Wiring,Sheathed motor cable 2 x 0.75 mm2,5.5 m,"cut total 5.06 m, six pieces of 770 to 920 mm","motor drivers to the six motors, through the looms",100 mm of each is the loop that lets the wheel steer
+Wiring,"Screened cable 4-core, 26 AWG",3 m,cut 1300 and 1360 mm,drive board J3 / J4 to the two wheel encoders,
+Wiring,"Ribbon cable 26 AWG, 40-way rainbow, to split",1 m,"3-core x 4 (540-620 mm), 4-core x 1 (540 mm), 8-way x 2 (430, 480 mm)","gas, humidity and oxygen sensors to the payload board; motor drivers to the drive board",or ready-made Dupont jumper cables of those lengths
+Wiring,I2C cable 4-core with the plugs of the hub,4,"cut 320, 170, 140 and 450 mm","hub to the MPU-6050, the Pi (pins 1-6), the PCA9685 and the MLX90640",the two long ones are hub cables lengthened with ribbon
+Wiring,Twin lead 24 AWG,1 m,cut 310 and 660 mm,"fan to J8, lamp to J9",
+Wiring,Braided sleeving 12 mm,1.5 m,two pieces of 690 mm,"wall looms: bogie, hull wall, rear rocker arm",
+Wiring,Braided sleeving 10 mm,1 m,pieces of 150 and 210 mm per side,looms down the front and middle arms,
+Wiring,"T-boot (moulded or heat-shrink), 12 mm trunk and two 10 mm branches",2,,"inside each bogie, where the three looms meet",wide tape or a cable tie cross does the same job
+Wiring,Insulated ring terminals M4,"2 yellow, 6 blue, 5 red","yellow 12-10 AWG, blue 16-14 AWG, red 22-18 AWG",every wire on the two bus strips,
+Wiring,Insulated female spade terminals 6.3 mm,"2 yellow, 3 red",one of the yellow ones a piggy-back type (with a tab of its own),"relay blades 30 and 87 (yellow); 85, 86 and the tab of the piggy-back on 30 (red)",the thin wire to the power switch plugs on to the piggy-back
+Wiring,Insulated female spade terminals 4.8 mm,2 red,,rocker switch,KCD1 switches normally have 4.8 mm tabs: check yours
+Wiring,Dupont housings 2.54 mm with female crimp contacts,1 set,"1 x 1 (1), 1 x 2 (4), 1 x 3 (5), 1 x 4 (6), 1 x 6 (2), 1 x 7 (1), 2 x 3 (1), 2 x 4 (4); about 85 contacts",all plug ends that are not servo leads or hub cables,not needed where ready-made jumper cables are used
+Plates,Hull bottom plate,1,"3 mm aluminium 5052, laser cut, 400 x 340 mm",dxf/hull_bottom_plate_AL3_x1.dxf,
+Plates,Hull top plate,1,"3 mm aluminium 5052, laser cut, 400 x 340 mm",dxf/hull_top_plate_AL3_x1.dxf,cable slot to the deck 60 x 20 mm; 49 mm hole over the pan bearing; tap the four 2.5 mm holes round that hole M3
+Plates,Hull side wall,2,"3 mm aluminium 5052, laser cut, 400 x 124 mm",dxf/hull_side_wall_AL3_x2.dxf,"left and right are the same part; two 16 mm grommet holes at mid height, 137.5 mm in front of and 57.5 mm behind the centre"
+Plates,Hull front wall,1,"3 mm aluminium 5052, laser cut, 334 x 124 mm",dxf/hull_front_wall_AL3_x1.dxf,
+Plates,Hull rear hatch,1,"3 mm aluminium 5052, laser cut, 333 x 123 mm",dxf/hull_rear_hatch_AL3_x1.dxf,four screws into the heat-set inserts of the rear corner posts
+Plates,Deck lid,1,"3 mm polycarbonate, 340 x 300 mm",dxf/deck_lid_PC3_x1.dxf,plastic so Wi-Fi and the remote control get out; smoked (grey) see-through sheet still lets you read the board LEDs
+Plates,Deck side wall,2,"3 mm aluminium 5052, laser cut, 300 x 67 mm",dxf/deck_side_wall_AL3_x2.dxf,
+Plates,Deck front wall,1,"3 mm aluminium 5052, laser cut, 334 x 67 mm",dxf/deck_front_wall_AL3_x1.dxf,slot 56 x 8 mm for the camera ribbon and the gimbal leads
+Plates,Deck rear wall,1,"3 mm aluminium 5052, laser cut, 334 x 67 mm",dxf/deck_rear_wall_AL3_x1.dxf,
+Plates,Hull electronics tray,1,"3 mm acrylic, 292 x 280 mm",dxf/hull_tray_ACRYLIC3_x1.dxf,check board holes against your parts first; drilled for the layout of the hull map picture
+Plates,Deck electronics tray,1,"3 mm acrylic, 280 x 270 mm",dxf/deck_tray_ACRYLIC3_x1.dxf,"check board holes against your parts first; opening 64 x 24 mm over the cable slot; drilled for the PCA9685, the steering power board and the antenna holder"
+Plates,Rear rocker plate,4,"3 mm aluminium 5052, laser cut, 269 x 131.7 mm envelope",dxf/rocker_rear_AL3_x4.dxf,inner and outer plates and both sides are the same part
+Plates,Front bogie plate,4,"3 mm aluminium 5052, laser cut, 437.4 x 129 mm envelope",dxf/rocker_bogie_AL3_x4.dxf,inner and outer plates and both sides are the same part; 16 mm cable hole 37.5 mm in front of the pivot
+Plates,Steering head plate,6,"3 mm aluminium 5052, laser cut, 120 x 111.5 mm",dxf/steer_head_plate_AL3_x6.dxf,tap the four 2.5 mm holes round the servo window M3; same part at all six wheels (turned over on three)
+Plates,Fork leg plate,6,"3 mm aluminium 5052, laser cut, 54 x 74 mm",dxf/fork_leg_plate_AL3_x6.dxf,carries the motor
+Plates,Fork top plate,6,"3 mm aluminium 5052, laser cut, 54 x 69.5 mm",dxf/fork_top_plate_AL3_x6.dxf,carries the hub and the servo horn
+Plates,Bearing clamp ring,6,"2 mm aluminium 5052, laser cut, 70 mm outside, 49 mm bore",dxf/steer_bearing_clamp_AL2_x6.dxf,tap the four 2.5 mm holes M3
+Plates,Inner retainer ring,7,"2 mm aluminium 5052, laser cut, 44 mm outside, 23 mm bore",dxf/steer_inner_retainer_AL2_x7.dxf,"tap the four 2.5 mm holes M3; six for the wheels, one for the pan turntable"
+Plates,Pan servo plate,1,"3 mm aluminium 5052, laser cut, 76 x 70 mm",dxf/pan_servo_plate_AL3_x1.dxf,tap the four 2.5 mm holes round the servo window M3; hangs under the bearing housing below the hull roof
+Plates,Pan turntable disc,1,"3 mm aluminium 5052, laser cut, 70 mm diameter",dxf/pan_turntable_disc_AL3_x1.dxf,turns 1 mm above the hull roof on the hub; the pan bracket stands on it
+Plates,Stop tie plate,4,"3 mm aluminium 5052, laser cut, 63 x 46.5 mm envelope",dxf/stop_tie_plate_AL3_x4.dxf,
+Printed,Pan bracket,1,"PETG, 4 perimeters, 40 % infill; 58 x 46.5 x 75.5 mm",stl/pan_bracket_PETG_x1.stl,"back wall on the bed, as before, no supports; stands on the turntable disc, eight screws through its base"
+Printed,Tilt yoke,1,"PETG, 4 perimeters, 40 % infill",stl/tilt_yoke_PETG_x1.stl,
+Printed,Steering bearing housing,7,"PETG, 4 perimeters, 50 % infill",stl/steer_bearing_housing_PETG_x7.stl,"print with the flat top face on the bed (pocket up); six for the wheels, one under the hull roof for the pan turntable"
+Printed,Steering hub,7,"PETG, 5 perimeters, 100 % infill",stl/steer_hub_PETG_x7.stl,"print with the flange on the bed; test the fit in the bearing first; six for the wheels, one for the pan turntable"
+Printed,Antenna holder,1,"PETG, 4 perimeters, 40 % infill",stl/rc_antenna_holder_PETG_x1.stl,"print lying on its back, no supports; holds the two antenna tips of the receiver at right angles"
+Printed,Rocker foot block,6,"PETG, 5 perimeters, 50 % infill; 60 x 46 x 20 mm; 8 inserts each",stl/rocker_foot_block_PETG_x6.stl,"open side up on the bed; one per wheel, between the two feet of the rocker on the steering head plate"
+Printed,Fork bracket,6,"PETG, 5 perimeters, 100 % infill; 50 x 20 x 20 mm; 4 inserts each",stl/fork_bracket_PETG_x6.stl,"stand it on one end (an L-shaped face on the bed) so the layers run round the corner; one per wheel, joins fork leg plate and fork top plate"
+Printed,"Rocker spacer 12 dia x 46 mm, 5.5 mm bore",18,"PETG, 4 perimeters, 100 % infill",stl/rocker_spacer_12x46_PETG_x18.stl,"print standing; between the two plates of each rocker (3 per rear rocker, 6 per bogie), each on an M5 x 60 bolt"
+Printed,Pivot sleeve 12 dia x 8.2 bore x 7.3 mm,4,"PETG, 100 % infill",stl/pivot_sleeve_12x8_PETG_x4.stl,"print standing; on each pivot shaft, between the outer rocker bearing and the tie plate"
+Printed,Hull corner post,4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 123.7 mm; 4 inserts each",stl/frame_hull_corner_post_PETG_x4.stl,the four are the same part; lay it on one leg or stand it on end
+Printed,"Hull rail, rear half",4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 188.6 mm; 6 inserts each","stl/frame_hull_rail_bottom_left_rear, _bottom_right_rear, _top_left_rear, _top_right_rear (_PETG_x1.stl)","four different files, one of each; the longest printed part: fits a 220 mm bed straight, a 180 mm bed corner to corner"
+Printed,"Hull rail, front half",4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 164.6 mm; 4 inserts each","stl/frame_hull_rail_bottom_left_front, _bottom_right_front, _top_left_front, _top_right_front (_PETG_x1.stl)","four different files, one of each"
+Printed,Deck corner post,4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 66.7 mm; 4 inserts each",stl/frame_deck_corner_post_PETG_x4.stl,the four are the same part
+Printed,"Deck rail, rear half",4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 136.6 mm; bottom 2 inserts, top 4 inserts","stl/frame_deck_rail_bottom_left_rear, _bottom_right_rear, _top_left_rear, _top_right_rear (_PETG_x1.stl)","four different files, one of each; the bottom rails also have two plain 3.2 mm holes for the screws into the hull roof"
+Printed,"Deck rail, front half",4,"PETG, 5 perimeters, 50 % infill; 20 x 20 x 5 mm section, 116.6 mm; bottom 1 insert, top 3 inserts","stl/frame_deck_rail_bottom_left_front, _bottom_right_front, _top_left_front, _top_right_front (_PETG_x1.stl)","four different files, one of each; the bottom rails also have two plain 3.2 mm holes"
+Fasteners,M3 x 8 pan-head screw,70,,"plates into the inserts of the printed frame: hull floor 10, hull sides 28, hull front 4; deck sides 20, deck front 4, deck rear 4",no nuts anywhere on the frame
+Fasteners,M3 x 12 pan-head screw + washer,8,,printed deck bottom rail + hull top plate into the inserts of the hull top rails,2 mm longer than before: the rail leg is 5 mm
+Fasteners,M3 x 8 pan-head screw,14,,"into inserts: lid (8), hatch (4), front of the hull roof (2)",washers under the heads on the polycarbonate lid
+Fasteners,Brass heat-set insert M3 x 5 x 4 (ruthex RX-M3x5x4 or the 'Voron' size),164,"5.0 mm knurl, 4.0 mm long, for a 4.4 mm hole","hull frame 56, deck frame 36, rocker foot blocks 48, fork brackets 24",buy 200; pressed in with a soldering iron from the face that lies against the plate
+Fasteners,M5 x 20 screw + nyloc nut,16,,"SHF8 supports, clamped in pairs through the hull wall",
+Fasteners,M5 x 60 hex-head bolt (head 3.5 mm high) + washer + nyloc nut,18,steel 8.8 or stainless A2,"one through each printed rocker spacer: head straight on the outer plate, washer and nut on the inner plate (toward the hull)","about 1.5 N m, no more: it clamps plastic; a button head also fits, a tall socket head runs close to the tie plate"
+Fasteners,M4 x 12 screw + nyloc nut,16,low heads on the outer plate,KFL08 bearings,
+Fasteners,M3 x 6 button-head screw,36,at most 3.5 mm into the gearbox,motors to the fork leg plates,
+Fasteners,M3 x 8 screw + washer,6,,wheel retention in the motor shaft end,
+Fasteners,M3 x 10 screw + nut,4,,"the tilt servo by its tabs, in the pan bracket",
+Fasteners,M3 x 8 pan-head screw,28,,per wheel 4: steering servo tabs into the tapped head plate; 4: pan servo tabs into the tapped pan servo plate,no nuts: nothing can reach behind the plate there
+Fasteners,M3 x 8 button-head screw,72,heads toward the wheel on the fork leg,"per wheel into inserts: fork bracket (4), foot block from under the head plate (4), foot block through the rocker feet (4)",no nuts
+Fasteners,M3 x 12 button-head screw,24,,per wheel 4: fork top plate and hub into the tapped servo horn,medium thread locker
+Fasteners,M3 x 16 button-head screw,28,,"per wheel 4: fork top plate and hub into the tapped retainer ring; 4: pan bracket base, turntable disc and hub into the tapped pan servo horn",medium thread locker
+Fasteners,M3 x 20 socket-head screw,32,,"per wheel 4: head plate and bearing housing into the tapped clamp ring; pan turntable 8: 4 from below through the pan servo plate and the housing into the tapped hull roof, 4 from above through the bracket base, disc and hub into the tapped retainer ring",medium thread locker; snug only: the threads are 2 to 3 mm of aluminium
+Fasteners,M3 washer,100,,"under screw heads on the lid and on the printed deck rails, under the remaining nuts, shims under servo tabs",
+Fasteners,M2.5 standoff 6 mm with screws (PCA9685),4,,servo driver on the deck tray,
+Fasteners,M3 standoff male-female 6 mm with screws and nuts (20 A converter),4,brass or nylon,hull tray,
+Fasteners,M3 x 16 screw + nyloc nut + 2 washers,5,,"tilt yoke pivot (1), fan (4)",
+Fasteners,"M3 hex spacer female-female, 6 mm (8) and 10 mm (8), with 32 M3 x 6 screws",16,,under the two trays,
+Fasteners,"M3 standoff male-female 6 mm (13), 18 mm (4), 30 mm (8) with screws and nuts",25,brass or nylon,"IMU, converters, gas sensors, LiDAR, motor drivers",
+Fasteners,M2.5 standoff 6 mm with screws,4,,Raspberry Pi,
+Fasteners,"M2 standoff 6 mm (8), 10 mm (12) with screws; M2 self-tapping screws (4)",24,,"camera, thermal camera, oxygen sensor, three prototyping boards; tilt servo horn",
+Fasteners,M4 x 12 (4) and M5 x 10 (1) screws + nuts,5,,terminal strips and relay tab to the hull tray,
+Fasteners,M3 x 10 pan-head screw + nut,2,,antenna holder to the deck tray,
+Sundries,Rubber grommet for 16 mm hole,6,,looms through the hull side walls (4) and the inner bogie plates (2),
+Sundries,Velcro battery strap 25 x 300 mm,2,,battery through the floor slots,
+Sundries,"Cable ties, adhesive tie mounts, double-sided foam tape, heat-shrink assortment, ferrules",1,set,,
+Sundries,M3 hand tap with 2.5 mm drill; medium thread locker,1,,"clamp rings, retainer rings, head plates, pan servo plate and the hull roof (84 threads)",
+Sundries,Spiral wrap 6 mm (2 m),1,,the loose cable loop from each fork to its rocker,
+Sundries,PETG filament 1.75 mm,2,1 kg spools; any colour (orange in the model),"all 75 printed parts: 1.18 litres of solid volume, about 1.25 kg as printed",do not swap for PLA: it softens near the motors and in a parked car
+Sundries,Soldering iron with an M3 insert tip (or a clean conical tip),1,set to about 230 C,the 164 heat-set inserts,"press until the insert is flush with the face, then flatten it against a cold plate"

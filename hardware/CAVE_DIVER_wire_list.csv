@@ -1,0 +1,77 @@
+﻿id,signal,from,to,wire,colour,outer_dia_mm,length_in_model_mm,cut_length_mm,note
+W01,battery +,battery + (XT60),main fuse 30 A,"12 AWG silicone wire, red",red,4.6,96,150,"lies along the right-hand floor rail of the hull, about 3 mm clear of it"
+W02,battery + (fused),main fuse 30 A,relay terminal 30,"12 AWG silicone wire, red",red,4.6,10,60,
+W03,+12 V switched,relay terminal 87,+12 V bus,"12 AWG silicone wire, red",red,4.6,69,120,
+W04,battery -,battery - (XT60),ground bus,"12 AWG silicone wire, black",black,4.6,303,370,
+W05,+12 V,+12 V bus,motor driver left B+,"14 AWG silicone wire, red",red,3.6,292,360,
+W06,ground,ground bus,motor driver left B-,"14 AWG silicone wire, black",black,3.6,195,260,
+W07,+12 V,+12 V bus,motor driver right B+,"14 AWG silicone wire, red",red,3.6,280,350,
+W08,ground,ground bus,motor driver right B-,"14 AWG silicone wire, black",black,3.6,357,430,
+W09,+12 V,+12 V bus,servo fuse 15 A,"14 AWG silicone wire, red",red,3.6,122,180,
+W10,+12 V (fused),servo fuse 15 A,20 A converter IN+,"14 AWG silicone wire, red",red,3.6,86,140,
+W11,ground,ground bus,20 A converter IN-,"14 AWG silicone wire, black",black,3.6,234,300,
+W12,+12 V,+12 V bus,7.5 A fuse,"18 AWG silicone wire, red",red,2.3,23,70,
+W13,+12 V to the small converters,7.5 A fuse,lever connector,"18 AWG silicone wire, red",red,2.3,12,60,
+W14,+12 V (fused),lever connector,XL4015 (Pi) IN+,"18 AWG silicone wire, red",red,2.3,205,270,
+W15,+12 V (fused),lever connector,XL4015 (gimbal) IN+,"18 AWG silicone wire, red",red,2.3,167,220,
+W16,+12 V (fused),lever connector,LM2596 IN+,"18 AWG silicone wire, red",red,2.3,130,190,
+W17,ground,ground bus,XL4015 (Pi) IN-,"18 AWG silicone wire, black",black,2.3,113,170,
+W18,ground,ground bus,XL4015 (gimbal) IN-,"18 AWG silicone wire, black",black,2.3,38,90,
+W19,ground,ground bus,LM2596 IN-,"18 AWG silicone wire, black",black,2.3,152,210,
+W20,relay coil -,relay coil 85,ground bus,"22 AWG hook-up wire, black",black,1.6,250,320,
+W21,cell voltages,LiPo balance lead,low-voltage alarm,LiPo balance lead (part of the battery),white,3.2,74,130,
+W22,+12 V to the switch,relay terminal 30 (piggy-back),power switch,"22 AWG hook-up wire, red",red,1.6,438,520,"through the slot between hull and deck, lane x -80 y 5; put a 1 A in-line fuse in this wire next to the relay (not in the model)"
+W23,relay coil +,relay coil 86,power switch,"22 AWG hook-up wire, blue",blue,1.6,432,510,"through the slot between hull and deck, lane x -80 y 10"
+W24,+6 V steering servos,20 A converter OUT+,steering power board +6 V,"16 AWG silicone wire, red",red,3.0,312,380,"through the slot between hull and deck, lane x -40 y 15; into the screw terminal of the steering power board, not into the PCA9685"
+W25,ground,20 A converter OUT-,steering power board GND,"16 AWG silicone wire, black",black,3.0,304,370,"through the slot between hull and deck, lane x -35 y 10; into the screw terminal of the steering power board, not into the PCA9685"
+W26,+5.1 V Raspberry Pi,XL4015 (Pi) OUT+,Raspberry Pi USB-C adapter +,"18 AWG silicone wire, red",red,2.3,323,390,"through the slot between hull and deck, lane x -60 y 10"
+W27,ground,XL4015 (Pi) OUT-,Raspberry Pi USB-C adapter -,"18 AWG silicone wire, black",black,2.3,349,420,"through the slot between hull and deck, lane x -65 y 10"
+W28,+6 V gimbal servos,XL4015 (gimbal) OUT+,ESP32 board 6 V +,"18 AWG silicone wire, red",red,2.3,441,520,"through the slot between hull and deck, lane x -85 y 15"
+W29,ground,XL4015 (gimbal) OUT-,ESP32 board 6 V -,"18 AWG silicone wire, black",black,2.3,427,510,"through the slot between hull and deck, lane x -80 y 15"
+W30,"+5 V sensors, fan, lamp",LM2596 OUT+,ESP32 board 5 V +,"18 AWG silicone wire, red",red,2.3,442,520,"through the slot between hull and deck, lane x -85 y 5"
+W31,ground,LM2596 OUT-,ESP32 board 5 V -,"18 AWG silicone wire, black",black,2.3,469,550,"through the slot between hull and deck, lane x -85 y 10"
+W32,RPWM LPWM R_EN L_EN R_IS L_IS VCC GND,motor driver left (2 x 4 header),Nano board J1,"8-way jumper ribbon, 26 AWG, 2 x 4 housings",grey,4.5,361,430,"through the slot between hull and deck, lane x -35 y 15"
+W33,RPWM LPWM R_EN L_EN R_IS L_IS VCC GND,motor driver right (2 x 4 header),Nano board J2,"8-way jumper ribbon, 26 AWG, 2 x 4 housings",grey,4.5,401,480,"through the slot between hull and deck, lane x -35 y 5"
+W34,"5 V, GND, AO",MQ-4 methane sensor,ESP32 board J1,"3-core jumper cable, 26 AWG, Dupont housings",yellow,3.0,456,540,"through the slot between hull and deck, lane x -70 y 15"
+W35,"5 V, GND, AO",MQ-7 CO sensor,ESP32 board J2,"3-core jumper cable, 26 AWG, Dupont housings",yellow,3.0,464,550,"through the slot between hull and deck, lane x -65 y 15"
+W36,"5 V, GND, TX, RX",MH-Z19B CO2 sensor,ESP32 board J3,"4-core jumper cable, 26 AWG, Dupont housings",yellow,3.2,458,540,"through the slot between hull and deck, lane x -70 y 10"
+W37,"3V3, DATA, GND",DHT22 humidity / temperature,ESP32 board J4,"3-core jumper cable, 26 AWG, Dupont housings",yellow,3.0,482,570,"through the slot between hull and deck, lane x -70 y 5"
+W38,"3V3, GND, SIG",O2 sensor,ESP32 board J5,"3-core jumper cable, 26 AWG, Dupont housings",yellow,3.0,533,620,"through the slot between hull and deck, lane x -65 y 5"
+W39,"3V3, GND, SCL, SDA",MPU-6050,I2C hub,"4-core I2C cable, 26 AWG",purple,3.2,255,320,"through the slot between hull and deck, lane x -60 y 5"
+W40,battery voltage sense,lever connector (fused +12 V),ESP32 board J10,"22 AWG hook-up wire, red",red,1.6,438,520,"through the slot between hull and deck, lane x -55 y 15; solder the 47 k resistor of the divider into this wire at the lever connector and cover it with heat-shrink; the 10 k resistor to ground is on the ESP32 board (GPIO33)"
+S1,"steering servo FL (PWM, +6 V, GND)",steering power board J1 (PCA9685 channel 0),steering servo FL,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,876,1010,deck and hull 380 + in the looms 401 + at the wheel 95 mm; lane x -45 y 15
+S2,"steering servo ML (PWM, +6 V, GND)",steering power board J2 (PCA9685 channel 1),steering servo ML,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,932,1070,deck and hull 376 + in the looms 459 + at the wheel 96 mm; lane x -40 y 5
+S3,"steering servo RL (PWM, +6 V, GND)",steering power board J3 (PCA9685 channel 2),steering servo RL,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,802,930,deck and hull 362 + in the looms 344 + at the wheel 96 mm; lane x -50 y 15
+S4,"steering servo FR (PWM, +6 V, GND)",steering power board J4 (PCA9685 channel 3),steering servo FR,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,870,1000,deck and hull 374 + in the looms 401 + at the wheel 95 mm; lane x -45 y 5
+S5,"steering servo MR (PWM, +6 V, GND)",steering power board J5 (PCA9685 channel 4),steering servo MR,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,936,1080,deck and hull 380 + in the looms 459 + at the wheel 96 mm; lane x -50 y 5
+S6,"steering servo RR (PWM, +6 V, GND)",steering power board J6 (PCA9685 channel 5),steering servo RR,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,821,950,deck and hull 381 + in the looms 344 + at the wheel 96 mm; lane x -55 y 5
+M1,motor FL +/-,motor driver left M+ / M-,motor FL solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,563,770,at the driver 19 + in the looms 306 + at the wheel 191 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+M2,motor ML +/-,motor driver left M+ / M-,motor ML solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,620,830,at the driver 19 + in the looms 364 + at the wheel 190 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+M3,motor RL +/-,motor driver left M+ / M-,motor RL solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,695,920,at the driver 19 + in the looms 439 + at the wheel 190 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+M4,motor FR +/-,motor driver right M+ / M-,motor FR solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,578,790,at the driver 19 + in the looms 321 + at the wheel 191 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+M5,motor MR +/-,motor driver right M+ / M-,motor MR solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,635,850,at the driver 19 + in the looms 379 + at the wheel 190 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+M6,motor RR +/-,motor driver right M+ / M-,motor RR solder tabs,2 x 0.75 mm2 sheathed motor cable,black,4.4,680,900,at the driver 19 + in the looms 424 + at the wheel 190 mm (red) / 237 mm (black); 100 mm of the spare is the loop that lets the wheel steer
+E1,"encoder FL (5 V, GND, A, B)",Nano board J3,encoder on motor FL,"4-core screened cable, 26 AWG",green,3.6,1053,1300,deck and hull 405 + in the looms 424 + at the wheel 225 mm; lane x -45 y 10; 100 mm of the spare is the steering loop
+E2,"encoder FR (5 V, GND, A, B)",Nano board J4,encoder on motor FR,"4-core screened cable, 26 AWG",green,3.6,1105,1360,deck and hull 457 + in the looms 424 + at the wheel 225 mm; lane x -50 y 10; 100 mm of the spare is the steering loop
+W54,USB: motor control,Raspberry Pi USB 2 (lower),Arduino Nano (mini-B),USB 2.0 cable,black,3.8,296,360,
+W55,USB: sensors and gimbal,Raspberry Pi USB 2 (upper),ESP32 (micro-B),USB 2.0 cable,black,3.8,168,230,
+W56,USB: laser scanner,Raspberry Pi USB 3 (lower),RPLIDAR adapter (micro-B),USB 2.0 cable,black,3.8,222,280,
+W57,"5 V, GND, TX, RX, motor PWM",RPLIDAR adapter,RPLIDAR A1M8,RPLIDAR 7-wire cable (supplied with the scanner),grey,3.5,173,230,
+W58,"3V3, SDA, SCL, GND",Raspberry Pi GPIO pins 1-6,I2C hub,"4-core I2C cable, 26 AWG",purple,3.2,119,170,
+W59,"VCC, SDA, SCL, GND",I2C hub,PCA9685 I2C header,"4-core I2C cable, 26 AWG",purple,3.2,88,140,
+W60,"3V3, GND, SCL, SDA",I2C hub,MLX90640 thermal camera,"4-core I2C cable, 26 AWG",purple,3.2,299,450,includes the loop that lets the pan-tilt head move
+W61,"+5 V, GND",cooling fan,ESP32 board J8,"2-core lead, 24 AWG",white,2.4,241,310,
+W62,"LED +, LED - (switched)",ESP32 board J9,spotlight,"2-core lead, 24 AWG",white,2.4,495,660,includes the loop that lets the pan-tilt head move
+W63,"PWM, +6 V, GND",ESP32 board J6,pan servo,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,438,600,"down through the 14 mm hole in the hull roof to the pan servo, which hangs under the roof and does not move; the 80 mm of spare lets the roof be lifted off"
+W64,"PWM, +6 V, GND",ESP32 board J7,tilt servo,"3-wire servo extension lead, 22 AWG, JR plugs",orange,3.2,395,550,includes the loop that lets the pan-tilt head move
+W65,camera CSI-2,Raspberry Pi CAMERA connector,Arducam IMX219,"15-way 1 mm flat ribbon (FFC), folded twice",white,16 x 0.3,434,610,"buy the 610 mm ribbon: the model has it taut (434 mm), the pan-tilt head needs a loop"
+W66,"steering PWM 0-5, GND",PCA9685 PWM pins 0-5 and one GND pin,steering power board J7,"7-way jumper ribbon, 26 AWG, Dupont housings",grey,4.0,54,100,"six wires on the PWM pins of channels 0 to 5 (1 x 6 housing), the seventh on any GND pin of the PCA9685; 1 x 7 housing on the steering power board"
+W67,"5 V, GND, i-BUS","remote control receiver, i-BUS port","Raspberry Pi GPIO pins 4, 9, 10","3-wire servo lead, 26 AWG, female plug at the receiver",blue,3.2,73,120,"plug on the i-BUS SERVO port of the receiver; at the Raspberry Pi the red wire (5 V) goes into place 4 of the housing that is already on pins 1 to 6, black (GND) and signal into a two-way housing across pins 9 and 10 (GPIO15)"
+W68,2.4 GHz antenna,remote control receiver,"antenna holder, upright groove",receiver antenna lead (part of the receiver),black,1.2,104,150,"part of the receiver, about 150 mm: do not cut it, coil the spare; the 26 mm tip lies in the groove up the post"
+W69,2.4 GHz antenna,remote control receiver,"antenna holder, level groove",receiver antenna lead (part of the receiver),black,1.2,92,150,"part of the receiver, about 150 mm: do not cut it, coil the spare; the 26 mm tip lies in the groove along the arm"
+LL1,sleeve over the cables,bogie T-boot (left),rear wheel head (left),"braided sleeving, 12 mm",black,11.6,618,690,sleeving only; a moulded T-boot joins the three looms in each bogie
+LL2,sleeve over the cables,bogie T-boot (left),front wheel head (left),"braided sleeving, 10 mm",black,9.5,118,150,sleeving only; a moulded T-boot joins the three looms in each bogie
+LL3,sleeve over the cables,bogie T-boot (left),middle wheel head (left),"braided sleeving, 10 mm",black,9.5,168,210,sleeving only; a moulded T-boot joins the three looms in each bogie
+LR1,sleeve over the cables,bogie T-boot (right),rear wheel head (right),"braided sleeving, 12 mm",black,11.6,618,690,sleeving only; a moulded T-boot joins the three looms in each bogie
+LR2,sleeve over the cables,bogie T-boot (right),front wheel head (right),"braided sleeving, 10 mm",black,9.5,118,150,sleeving only; a moulded T-boot joins the three looms in each bogie
+LR3,sleeve over the cables,bogie T-boot (right),middle wheel head (right),"braided sleeving, 10 mm",black,9.5,168,210,sleeving only; a moulded T-boot joins the three looms in each bogie

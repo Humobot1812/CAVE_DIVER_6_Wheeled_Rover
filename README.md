@@ -27,6 +27,7 @@
 - [Ground Control Station (GCS)](#ground-control-station-gcs)
 - [Dual-Spectrum Optical and Thermal System](#dual-spectrum-optical-and-thermal-system)
 - [Subterranean Simulation Environment](#subterranean-simulation-environment)
+- [Hardware Design (Armo_bot)](#hardware-design-armo_bot)
 - [Mapping and Localization](#mapping-and-localization)
 - [Teleoperation and Control](#teleoperation-and-control)
 - [System Prerequisites](#system-prerequisites)
@@ -99,6 +100,7 @@ The **CAVE DIVER** robotic platform is designed for operation in GPS-denied, str
 | Module | Implementation | Functional Scope |
 |--------|----------------|-------------------|
 | `simulation` | ROS 2 / CMake | Robot mechanical model (Armo_bot), SDF subterranean world, RViz configurations, and sensor bridge bindings. |
+| `hardware` | CAD / KiCad 10 | Buildable 6-wheeled steered rover design (Fusion 360 & STEP), KiCad schematic, 21 DXFs, 27 STLs, BOM, wire list, and 77-page report. |
 | `joy_teleop_simulation` | ROS 2 / Python | Multi-axis joystick mapping node supporting real-time chassis motion and gimbal pan/tilt actuation. |
 | `GCS` | Python / Flask | Web-based Ground Control Station server hosting telemetry polling, API endpoints, and MJPEG video streaming. |
 | `scripts` | Python / OpenCV | Standalone desktop visualizer (`view_dual_camera.py`) providing high-framerate local dual-spectrum display. |
@@ -237,11 +239,82 @@ Defined within `simulation/urdf_sih/` using modular URDF/Xacro descriptions:
 
 ---
 
+## Hardware Design (Armo_bot)
+
+The [`hardware/`](hardware/README.md) directory contains the complete, buildable mechanical and electrical design that translates the simulated `Armo_bot` into manufacturable hardware. Every part is off-the-shelf, laser/waterjet-cut from sheet, or 3D printed in PETG, while preserving the 22 URDF link frames and joint names so the ROS 2 software stack applies directly.
+
+> **Design Status:** This is a verified CAD and electrical design, not a manufactured or assembled robot. All specifications and mass/endurance figures are derived from the Fusion 360 model, KiCad schematic, and engineering calculations.
+
+<div align="center">
+<img src="hardware/report/figures/render_front_right.jpg" alt="CAVE DIVER 6-Wheeled Rover Hardware Render" width="90%"/>
+<br/><em>Figure 2: Isometric CAD render of the buildable 6-wheeled CAVE DIVER rover with independent steering modules and pan-tilt sensor turret.</em>
+</div>
+
+### Hardware Specifications
+
+| Subsystem | Specification |
+|-----------|---------------|
+| Overall Dimensions (L x W x H) | `750 x 700 x 404 mm` |
+| Estimated Mass | `~15.3 kg` (including wiring harness) |
+| Drive System | Six `100 mm` wheels, each driven by a `12 V 100 rpm` Johnson gear motor |
+| Steering System | Six `MG996R` servos (`+/-90 deg` about vertical wheel axis on `6808` ball bearings) supporting straight, crab, spin-in-place, and arc modes |
+| Suspension | Rocker-bogie mechanism on `8 mm` shafts with `150 mm` ground clearance |
+| Pan-Tilt Sensor Head | Pan `+/-90 deg` on a `6808` bearing turntable; tilt `+/-70 deg`; houses RGB camera, thermal camera, and tactical lamp |
+| Compute & Controllers | Raspberry Pi 4 (ROS 2), Arduino Nano (drive), ESP32 (payload), PCA9685 (16-ch PWM steering) |
+| Sensor Suite | RPLIDAR A1M8, Arducam IMX219 (RGB), MLX90640 (LWIR thermal), MPU-6050 (IMU), MQ-4 (CH4), MQ-7 (CO), MH-Z19B (CO2), Oxygen cell, DHT22, two wheel encoders |
+| Telemetry & Control Links | Wi-Fi; `2.4 GHz` RC link (FlySky FS-iA6B receiver, i-BUS) |
+| Power Source | `3S` LiPo (`11.1 V`, `10 Ah`), estimated `~1.5 h` level driving endurance |
+| Chassis & Structure | `3 mm` aluminium plates, acrylic trays, polycarbonate lid, PETG printed frame and joints with brass heat-set inserts |
+| Fabrication Files | 58 flat plates from 21 DXF files; 75 printed parts from 27 STL files |
+| Wiring Harness | 70 wires/cables and 6 loom sleeves with specified cut lengths |
+
+### Hardware Visuals & Schematics
+
+<div align="center">
+
+| Exploded Assembly | Steered Wheel Module |
+|:-----------------:|:--------------------:|
+| <img src="hardware/report/figures/exploded_overall.jpg" alt="Exploded view of the CAVE DIVER rover" width="100%"/> | <img src="hardware/images/armo_bot_real_steering_module.png" alt="Steered wheel module" width="100%"/> |
+
+| Pan Turntable Cross-Section | Hull Wiring Harness Routing |
+|:---------------------------:|:---------------------------:|
+| <img src="hardware/images/armo_bot_pan_turntable_section.png" alt="Section through pan turntable" width="100%"/> | <img src="hardware/images/armo_bot_wiring_hull.png" alt="Wiring routed in hull" width="100%"/> |
+
+</div>
+
+<div align="center">
+<img src="hardware/report/figures/circuit_full.png" alt="KiCad Full Wiring Schematic" width="90%"/>
+<br/><em>Figure 3: Complete KiCad 10 electrical schematic passing Electrical Rules Check (ERC).</em>
+</div>
+
+### Hardware Deliverables & Documentation
+
+| Resource | Description |
+|----------|-------------|
+| [`hardware/README.md`](hardware/README.md) | Hardware overview, assembly summary, and CAD animation references |
+| [`hardware/CAVE_DIVER_build_guide.md`](hardware/CAVE_DIVER_build_guide.md) | Step-by-step build, assembly order, wiring, steering kinematics, and first power-up guide |
+| [`hardware/report/CAVE_DIVER_project_report.pdf`](hardware/report/CAVE_DIVER_project_report.pdf) | 77-page engineering report covering requirements, CAD, circuits, calculations, fabrication, and BOM |
+| [`hardware/report/CAVE_DIVER_project_report.html`](hardware/report/CAVE_DIVER_project_report.html) | Interactive HTML version of the report with embedded figures and CAD animations |
+| [`hardware/CAVE_DIVER_Armo_bot_BOM.csv`](hardware/CAVE_DIVER_Armo_bot_BOM.csv) | Complete 147-line Bill of Materials |
+| [`hardware/CAVE_DIVER_wire_list.csv`](hardware/CAVE_DIVER_wire_list.csv) | 76-line wire list with source/destination pins, wire types, and cut lengths |
+| [`hardware/CAVE_DIVER_Armo_bot_real_hardware.f3d`](hardware/CAVE_DIVER_Armo_bot_real_hardware.f3d) | Parametric Autodesk Fusion 360 assembly (also exported as [`.step`](hardware/CAVE_DIVER_Armo_bot_real_hardware.step)) |
+| [`hardware/fabrication/dxf/`](hardware/fabrication/dxf/) & [`stl/`](hardware/fabrication/stl/) | 21 1:1 DXF cutting profiles and 27 PETG STL print files |
+| [`hardware/CAVE_DIVER_circuit/`](hardware/CAVE_DIVER_circuit/) | KiCad 10 project, custom symbol library, netlist, PDF, and SVG schematic |
+| [`hardware/videos/`](hardware/videos/) | Seven CAD joint-animation clips and combined demonstration reel |
+
+### Software Integration & Verification
+
+- **Kinematics Alignment**: All 22 URDF link frames and joint names are preserved, with six steering joints (`mid_*_last_cylinder_joint`, `+/-90 deg`) added. Kinematic parameters: wheel radius `0.050 m`, track width `0.6294 m`.
+- **Verified in CAD & KiCad**: Zero solid intersections across level, steering, suspension, and 35 head poses; aligned screw/insert holes; collision-free cable routing; KiCad 10 ERC passes with zero errors/warnings and pin-by-pin netlist parity with the wire list.
+- **Safety & Limitations**: Not yet physically fabricated, stress-tested, or powered. The enclosure is vented for gas sensors and is **not** sealed or intrinsically safe for explosive methane concentrations.
+
+---
+
 ## Mapping and Localization
 
 <div align="center">
 <img src="docs/images/cave_map_rviz.png" alt="Subterranean Cave Occupancy Grid" width="70%"/>
-<br/><em>Figure 2: 2D Occupancy grid map of the subterranean world generated via SLAM Toolbox.</em>
+<br/><em>Figure 4: 2D Occupancy grid map of the subterranean world generated via SLAM Toolbox.</em>
 </div>
 
 The repository includes a calibrated 2D occupancy grid map (`maps/Cave_map.pgm` and `maps/Cave_map.yaml`) of the simulated cave:
@@ -474,6 +547,21 @@ CAVE_DIVER_6_Wheeled_Rover/
 |           |-- meshes/             # Landmark geometric models (STL)
 |           `-- textures/           # High-contrast QR section textures
 |
+|-- hardware/                       # Buildable 6-wheeled hardware design
+|   |-- README.md                   # Hardware overview & specifications
+|   |-- CAVE_DIVER_build_guide.md   # Assembly, wiring, and power-up guide
+|   |-- CAVE_DIVER_Armo_bot_BOM.csv # 147-line Bill of Materials
+|   |-- CAVE_DIVER_wire_list.csv    # 76-line wire harness cut list
+|   |-- CAVE_DIVER_Armo_bot_real_hardware.f3d   # Fusion 360 assembly
+|   |-- CAVE_DIVER_Armo_bot_real_hardware.step  # Neutral STEP CAD model
+|   |-- CAVE_DIVER_circuit/         # KiCad 10 schematic, netlist, PDF & SVG
+|   |-- fabrication/
+|   |   |-- dxf/                    # 21 DXF sheet cutting profiles
+|   |   `-- stl/                    # 27 PETG 3D printing meshes
+|   |-- report/                     # 77-page PDF & HTML engineering report
+|   |-- images/                     # CAD renders, wiring & assembly figures
+|   `-- videos/                     # 7 CAD mechanism animations
+|
 |-- joy_teleop_simulation/          # Teleoperation subsystem
 |   |-- package.xml                 # Python package descriptor
 |   |-- setup.py                    # Package build script
@@ -518,15 +606,17 @@ Each marker uniquely identifies a subterranean coordinate block. When detected b
 
 ---
 
-## 🎥 Project Videos
-
-📺 [CAVE DIVER 6-Wheeled Rover — Complete YouTube Playlist](https://youtube.com/playlist?list=PLN2_S0jB7cO0&si=HsBsYTA4Z0DpCBn5)
-
----
-
 ## License
 
 Developed for Research . All rights reserved.
+
+---
+
+## Demonstration Videos
+
+Full project demonstrations, simulation walkthroughs, Ground Control Station (GCS) tests, and CAD mechanism animations are available in the official YouTube playlist:
+
+- **YouTube Playlist**: [CAVE DIVER — 6-Wheeled Rover Demonstrations](https://www.youtube.com/playlist?list=PLN2_S0jB7cO0)
 
 ---
 

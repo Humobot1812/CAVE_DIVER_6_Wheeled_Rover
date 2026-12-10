@@ -1,0 +1,8 @@
+# Local files that KiCad writes when the project is opened
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+~*
+_autosave-*
+*.bak
